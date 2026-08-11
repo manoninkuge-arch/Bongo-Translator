@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+  overscroll-behavior: none;
+}
+
+body {
+  background: #020617;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@keyframes ar-scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(400%); }
+}
+
+.ar-scan-line {
+  animation: ar-scan 1.8s ease-in-out infinite;
+}
+
+@keyframes ar-fade-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.ar-fade-in {
+  animation: ar-fade-in 0.5s ease-out both;
+}
+
+.ar-fade-in:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+/* Hide scrollbars on horizontal scroll rows */
+[class*="overflow-x-auto"]::-webkit-scrollbar {
+  display: none;
+}
+
+/* Smooth tab transition */
+main > div {
+  animation: fade-in 0.25s ease-out;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
